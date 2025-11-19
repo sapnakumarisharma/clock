@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalClock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+DE+VA+Guides&display=swap" rel="stylesheet">
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    .main-container{
+        width: 100vw;
+        height: 100vh;
+        background-color:rgb(3, 3, 68);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+    }
+    .container{
+        background-image: url("https://i0.wp.com/picjumbo.com/wp-content/uploads/free-autumn-background-with-orange-leaves-and-space-for-text-free-image.jpeg?w=600&quality=80");
+        width: 60%;
+        height: 80%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        border-radius: 20px;
+        border: 2px solid white;
+        box-shadow: 5px 5px 6px white;
+        display: flex;
+        /* justify-content: center; */
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        color: white;
+        font-size: 30px;
+        
+    }
+    h1{
+        font-family: "Playwrite DE VA Guides", cursive;
+  font-weight: 400;
+  font-style: normal;  
+  font-size: 2.5rem; 
+    }
+
+    .item{
+      width: 40%;
+      height: 25%;
+      border: 2px solid white;
+      border-radius: 20px;
+      font-size: 3rem;
+      color: white;
+      display: flex;
+        justify-content: center;
+        align-items: center;
+      
+    }
+    input{
+        padding: 10px;
+        background: none;
+        border: 2px solid white;
+        border-radius: 10px;
+        color: white;
+    }
+    .btn{
+        display: flex;
+        gap: 30px;
+    }
+    button{
+  width: 110px;
+  height: 50px;
+        background: none;
+        border: 2px solid white;
+        border-radius: 10px;
+        color: white; 
+        font-size: 1.3rem;   
+    }
+</style>
+<body>
+    <div class="main-container">
+      <div class="container">
+        <h1>DigitalClock</h1>
+      <div class="item" id="clock"></div>
+      <input type="time" id="alarmInput">
+      <div class="btn">
+        <button id="startAlarm">Start</button>
+      <button id="stopAlarm">Stop</button>
+      </div>
+      </div>
+    </div>
+    <script>
+
+
+let alarmSound = new Audio("ring2-mp3-6551.mp3");
+let alarmTime = null;
+
+function clocks() {
+    const date = new Date();
+    let hr = date.getHours();
+    const min = date.getMinutes();
+    const sec = date.getSeconds();
+    const am_pm = hr >= 12 ? "pm" : "am";
+
+    hr = hr % 12;
+    hr = hr ? hr : 12; 
+
+    const timeHr = hr.toString().padStart(2, '0');
+    const timeMin = min.toString().padStart(2, '0');
+    const timeSec = sec.toString().padStart(2, '0');
+
+    document.getElementById("clock").innerHTML = `${timeHr}:${timeMin}:${timeSec} ${am_pm}`;
+
+    if (alarmTime && alarmTime === `${timeHr}:${timeMin} ${am_pm}`) {
+        playAlarm();
+    }
+}
+
+function playAlarm() {
+    alarmSound.play();
+    alarmSound.loop = true;
+}
+
+startAlarm.addEventListener("click", () => {
+    const alarmValue = alarmInput.value;
+    if (alarmValue) {
+        const [hours, minutes] = alarmValue.split(":");
+        const am_pm = hours >= 12 ? "pm" : "am";
+        const timeHr = (hours % 12 || 12).toString().padStart(2, '0');
+        const timeMin = minutes.padStart(2, '0');
+        alarmTime = `${timeHr}:${timeMin} ${am_pm}`;
+        alert(`Alarm set for ${alarmTime}`);
+    } else {
+        alert("Please set a valid time.");
+    }
+});
+
+stopAlarm.addEventListener("click", () => {
+    alarmSound.pause();
+    alarmSound.currentTime = 0; 
+    alarmTime = null;
+    alert("Alarm stopped.");
+});
+
+setInterval(clocks, 1000);
+clocks();
+
+
+    </script>
+</body>
+</html>
+
+
